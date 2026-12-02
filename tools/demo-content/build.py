@@ -24,14 +24,23 @@ PROMPTS = []  # (image name, prompt) – collected while building pages
 MEDIA_DIR = os.path.join(OUT, 'media')
 DA_MEDIA = 'https://content.da.live/mahajan022/aem-softeware/media'
 MEDIA = {f.rsplit('.', 1)[0]: f for f in os.listdir(MEDIA_DIR)} if os.path.isdir(MEDIA_DIR) else {}
-ALT = {'fm-450': 'FM 450 compact tractor', 'fm-650': 'FM 650 utility tractor', 'fm-850': 'FM 850 high-horsepower tractor'}
+ALT = {
+    'fm-450': 'FM 450 compact tractor', 'fm-455': 'FM 455 compact tractor', 'fm-460': 'FM 460 compact tractor',
+    'fm-650': 'FM 650 utility tractor', 'fm-655': 'FM 655 utility tractor', 'fm-660': 'FM 660 utility tractor',
+    'fm-850': 'FM 850 high-horsepower tractor', 'fm-855': 'FM 855 high-horsepower tractor',
+    'fm-860': 'FM 860 high-horsepower tractor',
+}
 
 
 def media_for(name):
     """Which real image (if any) fills an image spot. One photo per tractor covers card, hero and models."""
-    m = re.match(r'^fm-(\d)\d\d-(card|hero|studio)$', name)
-    key = f'fm-{m.group(1)}50' if m else name
-    return key if key in MEDIA else None
+    m = re.match(r'^(fm-(\d)\d\d)-(card|hero|studio)$', name)
+    if not m:
+        return name if name in MEDIA else None
+    model, family = m.group(1), f'fm-{m.group(2)}50'
+    if m.group(3) == 'studio' and model in MEDIA:
+        return model  # each model has its own photo when one exists
+    return family if family in MEDIA else None
 
 
 # ---------- tiny HTML helpers ----------
