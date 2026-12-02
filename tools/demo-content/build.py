@@ -30,7 +30,7 @@ ALT = {
     'fm-850': 'FM 850 high-horsepower tractor', 'fm-855': 'FM 855 high-horsepower tractor',
     'fm-860': 'FM 860 high-horsepower tractor',
     'home-hero': 'Three FieldMaster tractors working a wheat field at sunset',
-    'home-why-fuel': 'Farmer checking tractor fuel use on a phone',
+    'home-why-fuel': 'Farmer refuelling a FieldMaster tractor in the farmyard',
     'home-why-cab': 'Modern tractor cab with joystick and touchscreen',
 }
 
