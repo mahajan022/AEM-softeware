@@ -11,12 +11,27 @@ Run:  python3 tools/demo-content/build.py
 """
 import html
 import os
+import re
 
 ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), '..', '..'))
 OUT = os.path.join(ROOT, 'content')
 DA_OUT = os.path.join(OUT, 'da-upload')
 
 PROMPTS = []  # (image name, prompt) – collected while building pages
+
+# Real images live in content/media/<name>.jpg. In pages they are written with a @@MEDIA@@ prefix:
+# local preview -> /media/..., da.live upload -> https://content.da.live/<org>/<site>/media/...
+MEDIA_DIR = os.path.join(OUT, 'media')
+DA_MEDIA = 'https://content.da.live/mahajan022/aem-softeware/media'
+MEDIA = {f.rsplit('.', 1)[0]: f for f in os.listdir(MEDIA_DIR)} if os.path.isdir(MEDIA_DIR) else {}
+ALT = {'fm-450': 'FM 450 compact tractor', 'fm-650': 'FM 650 utility tractor', 'fm-850': 'FM 850 high-horsepower tractor'}
+
+
+def media_for(name):
+    """Which real image (if any) fills an image spot. One photo per tractor covers card, hero and models."""
+    m = re.match(r'^fm-(\d)\d\d-(card|hero|studio)$', name)
+    key = f'fm-{m.group(1)}50' if m else name
+    return key if key in MEDIA else None
 
 
 # ---------- tiny HTML helpers ----------
@@ -29,6 +44,9 @@ def img(name, prompt):
     """Image placeholder; the prompt is recorded for IMAGE-PROMPTS.md."""
     if name not in [p[0] for p in PROMPTS]:
         PROMPTS.append((name, prompt))
+    key = media_for(name)
+    if key:
+        return f'<p><img src="@@MEDIA@@/{MEDIA[key]}" alt="{esc(ALT.get(key, key))}"></p>'
     return f'<p>IMAGE: {name}</p>'
 
 
@@ -77,7 +95,8 @@ def write_page(path, sections, title, description):
     plain = '\n'.join(sections)
     os.makedirs(os.path.dirname(os.path.join(OUT, path)), exist_ok=True)
     with open(os.path.join(OUT, f'{path}.plain.html'), 'w') as f:
-        f.write(plain + '\n')
+        local = re.sub(r'<p><img ([^>]*)></p>', r'<p><picture><img \1></picture></p>', plain)
+        f.write(local.replace('@@MEDIA@@', '/media') + '\n')
     # da.live document: same sections + a Metadata block for title/description
     meta = block('metadata', [['Title', esc(title)], ['Description', esc(description)]])
     da_sections = sections[:-1] + [sections[-1][:-len('</div>')] + meta + '</div>'] if sections else []
@@ -85,7 +104,7 @@ def write_page(path, sections, title, description):
            + '</main><footer></footer></body>')
     os.makedirs(os.path.dirname(os.path.join(DA_OUT, path)), exist_ok=True)
     with open(os.path.join(DA_OUT, f'{path}.html'), 'w') as f:
-        f.write(doc + '\n')
+        f.write(doc.replace('@@MEDIA@@', DA_MEDIA) + '\n')
 
 
 # ---------- the three tractors ----------

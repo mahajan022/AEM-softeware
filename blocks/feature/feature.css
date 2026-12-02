@@ -100,3 +100,7 @@
     order: 2;
   }
 }
+
+.feature .feature-media img {
+  mix-blend-mode: multiply;
+}

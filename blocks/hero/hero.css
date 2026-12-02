@@ -283,3 +283,9 @@ main > .section.hero-container > .hero-wrapper {
     grid-template-columns: repeat(2, max-content);
   }
 }
+
+/* studio photos on a light grey background blend into the warm banner */
+.hero.product .hero-media img {
+  border-radius: 16px;
+  mix-blend-mode: multiply;
+}

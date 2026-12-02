@@ -257,3 +257,8 @@
     grid-template-columns: repeat(3, 1fr);
   }
 }
+
+.cards.product .cards-card-image img {
+  object-fit: contain;
+  mix-blend-mode: multiply;
+}
