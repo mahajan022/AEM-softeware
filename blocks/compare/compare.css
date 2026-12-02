@@ -1,0 +1,107 @@
+/* stylelint-disable no-descending-specificity */
+.compare .compare-scroll {
+  overflow-x: auto;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-card);
+  background: #fff;
+}
+
+.compare table {
+  width: 100%;
+  min-width: 640px;
+  border-collapse: collapse;
+  font-size: 15px;
+}
+
+.compare th,
+.compare td {
+  padding: 18px 24px;
+  border-bottom: 1px solid var(--line);
+  text-align: center;
+}
+
+.compare th:first-child,
+.compare td:first-child {
+  width: 38%;
+  text-align: left;
+}
+
+.compare thead th {
+  background: var(--sand);
+  color: var(--text-color);
+  font-size: 14px;
+  font-weight: 700;
+}
+
+.compare thead th:first-child {
+  color: var(--muted);
+  font-weight: 600;
+}
+
+.compare thead th.compare-best {
+  background: var(--ink);
+  color: #fff;
+}
+
+.compare .compare-tag {
+  display: block;
+  margin-top: 2px;
+  color: var(--accent);
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+.compare tbody th,
+.compare tbody td:first-child {
+  font-weight: 500;
+}
+
+.compare tbody td.compare-best {
+  background: var(--accent-soft);
+}
+
+.compare tbody tr:last-child > * {
+  border-bottom: 0;
+}
+
+.compare tbody tr:hover > * {
+  background: #fafaf8;
+}
+
+.compare tbody tr:hover > td.compare-best {
+  background: #fbebc8;
+}
+
+.compare .compare-yes,
+.compare .compare-no {
+  display: inline-grid;
+  place-items: center;
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  vertical-align: middle;
+}
+
+.compare .compare-yes {
+  background: var(--accent);
+}
+
+.compare .compare-no {
+  background: #efefec;
+}
+
+.compare .compare-yes::before,
+.compare .compare-no::before {
+  content: '';
+  width: 14px;
+  height: 14px;
+  background: var(--ink);
+  mask: url('../../icons/check.svg') center / contain no-repeat;
+}
+
+.compare .compare-no::before {
+  background: #a3a7ac;
+  mask-image: url('../../icons/minus.svg');
+}

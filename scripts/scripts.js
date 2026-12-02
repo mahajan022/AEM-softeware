@@ -10,6 +10,9 @@ import {
   loadSections,
   loadCSS,
   buildBlock,
+  readBlockConfig,
+  toClassName,
+  toCamelCase,
 } from './aem.js';
 
 if (window.trustedTypes && window.trustedTypes.createPolicy) {
@@ -104,6 +107,80 @@ function buildAutoBlocks(main) {
 }
 
 /**
+ * Applies Section Metadata tables (Style, Nav, Id ...) to their section.
+ * "Style" values become classes, everything else becomes data-* attributes.
+ * A "Nav" value (label for the in-page menu) also gives the section an id.
+ * @param {Element} main The container element
+ */
+function decorateSectionMetadata(main) {
+  main.querySelectorAll(':scope > div > div.section-metadata').forEach((meta) => {
+    const section = meta.parentElement;
+    const config = readBlockConfig(meta);
+    Object.entries(config).forEach(([key, value]) => {
+      if (key === 'style') {
+        `${value}`.split(',').map((v) => toClassName(v.trim())).filter(Boolean)
+          .forEach((c) => section.classList.add(c));
+      } else if (key === 'id') {
+        section.id = toClassName(value);
+      } else {
+        section.dataset[toCamelCase(key)] = value;
+      }
+    });
+    meta.remove();
+  });
+  main.querySelectorAll(':scope > div[data-nav]').forEach((section) => {
+    if (!section.id) section.id = toClassName(section.dataset.nav);
+  });
+}
+
+/**
+ * Turns "IMAGE: label" paragraphs into a styled placeholder box.
+ * Authors replace the text with a real picture later.
+ * @param {Element} main The container element
+ */
+function decorateImagePlaceholders(main) {
+  main.querySelectorAll('p').forEach((p) => {
+    const match = p.textContent.trim().match(/^image:\s*(.+)$/i);
+    if (!match || p.querySelector('picture, img')) return;
+    const box = document.createElement('p');
+    box.className = 'image-placeholder';
+    box.dataset.label = match[1].trim();
+    box.setAttribute('role', 'img');
+    box.setAttribute('aria-label', `Image placeholder: ${match[1].trim()}`);
+    box.textContent = match[1].trim();
+    p.replaceWith(box);
+  });
+}
+
+/**
+ * Marks a short italic line directly above a heading as an "eyebrow" label.
+ * @param {Element} main The container element
+ */
+function decorateEyebrows(main) {
+  main.querySelectorAll('p').forEach((p) => {
+    const em = p.querySelector(':scope > em');
+    const next = p.nextElementSibling;
+    if (!em || p.children.length !== 1 || p.querySelector('a')) return;
+    if (p.textContent.trim() !== em.textContent.trim()) return;
+    if (!next || !/^H[1-4]$/.test(next.tagName)) return;
+    p.classList.add('eyebrow');
+  });
+}
+
+/**
+ * Default content that introduces a block (eyebrow + heading) becomes a "section head".
+ * @param {Element} main The container element
+ */
+function decorateSectionHeads(main) {
+  main.querySelectorAll('.section > .default-content-wrapper').forEach((wrapper) => {
+    const next = wrapper.nextElementSibling;
+    if (next && wrapper.querySelector('h2, h3') && !next.classList.contains('default-content-wrapper')) {
+      wrapper.classList.add('section-head');
+    }
+  });
+}
+
+/**
  * Decorates formatted links to style them as buttons.
  * @param {HTMLElement} main The main container element
  */
@@ -143,16 +220,51 @@ function decorateButtons(main) {
 }
 
 /**
+ * Groups buttons that sit next to each other so they line up in a row,
+ * and turns a lone plain link (e.g. "Learn more") into an arrow link.
+ * @param {Element} main The container element
+ */
+function decorateLinkGroups(main) {
+  main.querySelectorAll('p.button-wrapper').forEach((p) => {
+    if (p.parentElement.classList.contains('button-group')) return;
+    const group = document.createElement('div');
+    group.className = 'button-group';
+    p.before(group);
+    let el = p;
+    while (el && el.classList && el.classList.contains('button-wrapper')) {
+      const next = el.nextElementSibling;
+      group.append(el);
+      el = next;
+    }
+  });
+  main.querySelectorAll('p > a[href]:only-child').forEach((a) => {
+    const p = a.parentElement;
+    if (a.classList.contains('button') || a.querySelector('.icon, img')) return;
+    if (p.textContent.trim() !== a.textContent.trim()) return;
+    try {
+      if (new URL(a.href).href === new URL(a.textContent.trim(), window.location).href) return;
+    } catch { /* not a URL-looking label */ }
+    a.classList.add('link-arrow');
+    p.classList.add('link-arrow-wrapper');
+  });
+}
+
+/**
  * Decorates the main element.
  * @param {Element} main The main element
  */
 // eslint-disable-next-line import/prefer-default-export
 export function decorateMain(main) {
+  decorateSectionMetadata(main);
+  decorateImagePlaceholders(main);
   decorateIcons(main);
   buildAutoBlocks(main);
+  decorateEyebrows(main);
   decorateSections(main);
   decorateBlocks(main);
   decorateButtons(main);
+  decorateLinkGroups(main);
+  decorateSectionHeads(main);
 }
 
 /**

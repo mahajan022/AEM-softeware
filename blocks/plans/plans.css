@@ -1,0 +1,117 @@
+.plans {
+  display: grid;
+  gap: 24px;
+  align-items: stretch;
+}
+
+.plans .plan {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-card);
+  padding: 32px;
+  background: #fff;
+}
+
+.plans .plan.plan-best {
+  border: 2px solid var(--accent);
+  box-shadow: var(--shadow);
+}
+
+.plans .plan.plan-best::before {
+  content: attr(data-badge);
+  position: absolute;
+  top: -13px;
+  left: 32px;
+  border-radius: 4px;
+  padding: 5px 10px;
+  background: var(--accent);
+  color: var(--ink);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.plans .plan h3 {
+  margin: 0 0 6px;
+  font-size: 22px;
+  letter-spacing: -0.01em;
+}
+
+.plans .plan-count {
+  margin: 0 0 22px;
+  padding-bottom: 22px;
+  border-bottom: 1px solid var(--line);
+  color: var(--muted);
+  font-size: 14px;
+}
+
+.plans .plan ul {
+  display: grid;
+  gap: 14px;
+  margin: 0 0 28px;
+  padding: 0;
+  list-style: none;
+}
+
+.plans .plan li {
+  display: flex;
+  gap: 12px;
+  align-items: flex-start;
+  font-size: 15px;
+  line-height: 1.5;
+}
+
+.plans .plan li.off {
+  color: #a3a7ac;
+}
+
+.plans .plan-mark {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  background: var(--accent);
+}
+
+.plans .plan-mark::before {
+  content: '';
+  width: 12px;
+  height: 12px;
+  background: var(--ink);
+  mask: url('../../icons/check.svg') center / contain no-repeat;
+}
+
+.plans .plan li.off .plan-mark {
+  background: #efefec;
+}
+
+.plans .plan li.off .plan-mark::before {
+  background: #a3a7ac;
+  mask-image: url('../../icons/minus.svg');
+}
+
+.plans .plan .button-group,
+.plans .plan > p.button-wrapper {
+  margin-top: auto;
+}
+
+.plans .plan a.button {
+  width: 100%;
+}
+
+@media (width >= 640px) {
+  .plans {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+@media (width >= 900px) {
+  .plans {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}

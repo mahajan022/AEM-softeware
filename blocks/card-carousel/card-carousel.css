@@ -1,0 +1,151 @@
+/* stylelint-disable no-descending-specificity */
+.card-carousel-track {
+  display: grid;
+  grid-auto-columns: 86%;
+  grid-auto-flow: column;
+  gap: 16px;
+  margin: 0;
+  padding: 0 0 4px;
+  list-style: none;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  scrollbar-width: none;
+}
+
+.card-carousel-track::-webkit-scrollbar {
+  display: none;
+}
+
+.card-carousel-card {
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  border-radius: 10px;
+  background: #fff;
+  scroll-snap-align: start;
+}
+
+.section:not(.sand, .light, .dark) .card-carousel-card {
+  border: 1px solid var(--line);
+}
+
+.card-carousel-media {
+  aspect-ratio: 16 / 10;
+  overflow: hidden;
+}
+
+.card-carousel-media picture,
+.card-carousel-media img,
+.card-carousel-media .image-placeholder {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.5s;
+}
+
+.card-carousel-card:hover .card-carousel-media img {
+  transform: scale(1.04);
+}
+
+.card-carousel-body {
+  padding: 28px;
+}
+
+.card-carousel-no {
+  color: var(--accent-text);
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+}
+
+.card-carousel-body h3 {
+  margin: 8px 0 10px;
+  font-size: 19px;
+  letter-spacing: -0.01em;
+  line-height: 1.35;
+}
+
+.card-carousel-body p {
+  margin: 0;
+  color: var(--muted);
+  font-size: 15px;
+  line-height: 1.7;
+}
+
+/* pager */
+.card-carousel-pager {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.card-carousel-pager[hidden] {
+  display: none;
+}
+
+.card-carousel > .card-carousel-pager {
+  justify-content: flex-end;
+  margin-bottom: 20px;
+}
+
+.card-carousel-count {
+  min-width: 52px;
+  color: var(--muted);
+  font-size: 14px;
+  font-variant-numeric: tabular-nums;
+  text-align: center;
+}
+
+.card-carousel-count b {
+  color: var(--text-color);
+}
+
+.card-carousel-arrow {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border: 1.5px solid var(--line);
+  border-radius: 50%;
+  padding: 0;
+  background: #fff;
+  color: var(--text-color);
+  cursor: pointer;
+  transition: border-color 0.2s, color 0.2s;
+}
+
+.card-carousel-arrow::before {
+  content: '';
+  width: 18px;
+  height: 18px;
+  background: currentcolor;
+  mask: url('../../icons/chevron-left.svg') center / contain no-repeat;
+}
+
+.card-carousel-arrow.next::before {
+  mask-image: url('../../icons/chevron-right.svg');
+}
+
+.card-carousel-arrow:hover:not(:disabled) {
+  border-color: var(--accent-text);
+  color: var(--accent-text);
+}
+
+.card-carousel-arrow:disabled {
+  opacity: 0.35;
+  cursor: default;
+}
+
+@media (width >= 640px) {
+  .card-carousel-track {
+    grid-auto-columns: calc((100% - 24px) / 2);
+    gap: 24px;
+  }
+}
+
+@media (width >= 900px) {
+  .card-carousel-track {
+    grid-auto-columns: calc((100% - 48px) / 3);
+  }
+}

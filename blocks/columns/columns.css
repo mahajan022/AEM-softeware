@@ -1,3 +1,4 @@
+/* stylelint-disable no-descending-specificity */
 .columns > div {
   display: flex;
   flex-direction: column;
@@ -29,5 +30,168 @@
   .columns > div > div {
     flex: 1;
     order: unset;
+  }
+}
+
+/* ---------- Overview: text left, "next step" card right ---------- */
+.columns.overview > div {
+  align-items: start;
+  gap: 40px;
+}
+
+.columns.overview h2 {
+  margin-bottom: 24px;
+  font-size: clamp(40px, 4.4vw, 56px);
+  line-height: 1.05;
+}
+
+.columns.overview > div > div:first-child > p {
+  max-width: 62ch;
+  color: var(--muted);
+  line-height: 1.75;
+}
+
+.columns.overview > div > div:first-child > h2 + p {
+  color: var(--text-color);
+  font-size: 20px;
+  line-height: 1.6;
+}
+
+.columns.overview > div > div:last-child {
+  box-sizing: border-box;
+  border-top: 3px solid var(--accent);
+  border-radius: var(--radius-card);
+  padding: 32px;
+  background: var(--sand);
+}
+
+.columns.overview > div > div:last-child h3 {
+  margin: 0 0 8px;
+  font-size: 18px;
+  letter-spacing: 0;
+}
+
+.columns.overview ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.columns.overview li.columns-link-item {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 16px 0;
+  border-top: 1px solid var(--line);
+}
+
+.columns.overview li.columns-link-item:first-child {
+  border-top: 0;
+}
+
+.columns.overview li .icon {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  background: #fff;
+}
+
+.columns.overview li .icon img {
+  width: 20px;
+  height: 20px;
+}
+
+.columns.overview .columns-link-text {
+  flex: 1;
+}
+
+.columns.overview .columns-link-text a:any-link {
+  display: block;
+  color: var(--text-color);
+  font-size: 15px;
+  font-weight: 600;
+}
+
+.columns.overview .columns-link-text a::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+}
+
+.columns.overview .columns-link-text small {
+  color: var(--muted);
+  font-size: 13px;
+}
+
+.columns.overview li.columns-link-item::after {
+  content: '';
+  flex: none;
+  width: 16px;
+  height: 16px;
+  background: var(--accent-text);
+  mask: url('../../icons/arrow-right.svg') center / contain no-repeat;
+  transition: transform 0.2s;
+}
+
+.columns.overview li.columns-link-item:hover::after {
+  transform: translateX(4px);
+}
+
+@media (width >= 900px) {
+  .columns.overview > div {
+    gap: 80px;
+  }
+
+  .columns.overview > div > div:first-child {
+    flex: 7;
+  }
+
+  .columns.overview > div > div:last-child {
+    flex: 5;
+  }
+}
+
+/* ---------- Stats: a row of big numbers ---------- */
+.columns.stats > div {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 32px 24px;
+}
+
+.columns.stats > div > div {
+  border-left: 3px solid var(--accent);
+  padding-left: 20px;
+}
+
+.columns.stats p {
+  margin: 0;
+  color: var(--muted);
+  font-size: 15px;
+}
+
+.columns.stats strong {
+  display: block;
+  color: var(--text-color);
+  font-size: clamp(30px, 3.4vw, 44px);
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  line-height: 1.1;
+}
+
+.section.dark .columns.stats p {
+  color: var(--muted-on-dark);
+}
+
+.section.dark .columns.stats strong {
+  color: #fff;
+}
+
+@media (width >= 900px) {
+  .columns.stats > div {
+    grid-template-columns: repeat(4, 1fr);
   }
 }

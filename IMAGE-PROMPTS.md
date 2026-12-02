@@ -1,0 +1,77 @@
+# Image prompts for the FieldMaster demo
+
+Generate each image, then in da.live replace the matching `IMAGE: name` text with the picture.
+Tip: keep the brand look consistent – amber body, charcoal details, no real brand logos.
+
+- **home-hero** – Wide cinematic photo of three amber-and-charcoal tractors of different sizes working side by side in golden wheat fields at sunset, tractors on the right, space for text on the left, 16:9
+- **fm-450-card** – Studio product photo of the FM 450 compact series tractor, amber body with charcoal details, side view, plain light-grey background, soft shadow, 16:10
+- **fm-650-card** – Studio product photo of the FM 650 utility series tractor, amber body with charcoal details, side view, plain light-grey background, soft shadow, 16:10
+- **fm-850-card** – Studio product photo of the FM 850 high-horsepower series tractor, amber body with charcoal details, side view, plain light-grey background, soft shadow, 16:10
+- **home-why-fuel** – Photo of a farmer refuelling a modern amber tractor, looking satisfied, farmyard background, 4:3
+- **home-why-cab** – Interior photo of a modern tractor cab with joystick armrest and touchscreen, field visible through large windows, morning light, 4:3
+- **home-tech-1** – Detail photo of "Load-sensing hydraulics" on a modern tractor, dramatic lighting, 4:3
+- **home-tech-2** – Detail photo of "Electronic linkage control" on a modern tractor, dramatic lighting, 4:3
+- **home-tech-3** – Detail photo of "Four-post cab" on a modern tractor, dramatic lighting, 4:3
+- **home-tech-4** – Detail photo of "Multi-function joystick" on a modern tractor, dramatic lighting, 4:3
+- **home-tech-5** – Detail photo of "Auto-guidance" on a modern tractor, dramatic lighting, 4:3
+- **home-tech-6** – Detail photo of "Farm connect telematics" on a modern tractor, dramatic lighting, 4:3
+- **fm-450-hero** – Wide cinematic photo of a compact amber-and-charcoal tractor with a front loader moving hay bales in a farmyard at sunrise, tractor on the right third of the frame, empty sky or field on the left for text, realistic, 16:9
+- **fm-450-benefit-1** – Close-up photo for "Efficient driveline boosts productivity" on a modern amber-and-charcoal compact series tractor, realistic, natural light, 16:10
+- **fm-450-benefit-2** – Close-up photo for "Low fuel use, lower running costs" on a modern amber-and-charcoal compact series tractor, realistic, natural light, 16:10
+- **fm-450-benefit-3** – Close-up photo for "Comfortable cab for long days" on a modern amber-and-charcoal compact series tractor, realistic, natural light, 16:10
+- **fm-450-benefit-4** – Close-up photo for "Hydraulics that keep up" on a modern amber-and-charcoal compact series tractor, realistic, natural light, 16:10
+- **fm-450-benefit-5** – Close-up photo for "Built to last" on a modern amber-and-charcoal compact series tractor, realistic, natural light, 16:10
+- **fm-450-benefit-6** – Close-up photo for "Ready for precision farming" on a modern amber-and-charcoal compact series tractor, realistic, natural light, 16:10
+- **fm-450-studio** – Studio product photo of the FM 450 (75 hp) tractor, amber body with charcoal details, three-quarter front view, plain light-grey background, soft shadow, 4:3
+- **fm-455-studio** – Studio product photo of the FM 455 (90 hp) tractor, amber body with charcoal details, three-quarter front view, plain light-grey background, soft shadow, 4:3
+- **fm-460-studio** – Studio product photo of the FM 460 (110 hp) tractor, amber body with charcoal details, three-quarter front view, plain light-grey background, soft shadow, 4:3
+- **fm-450-tech-1** – Detail photo of "Six-cylinder engine" on a modern tractor, dramatic lighting, 4:3
+- **fm-450-tech-2** – Detail photo of "Engine power boost" on a modern tractor, dramatic lighting, 4:3
+- **fm-450-tech-3** – Detail photo of "Stepless CVT" on a modern tractor, dramatic lighting, 4:3
+- **fm-450-tech-4** – Detail photo of "Power shuttle" on a modern tractor, dramatic lighting, 4:3
+- **fm-450-tech-5** – Detail photo of "Load-sensing hydraulics" on a modern tractor, dramatic lighting, 4:3
+- **fm-450-tech-6** – Detail photo of "Electronic linkage control" on a modern tractor, dramatic lighting, 4:3
+- **fm-450-tech-7** – Detail photo of "Four-post cab" on a modern tractor, dramatic lighting, 4:3
+- **fm-450-tech-8** – Detail photo of "Multi-function joystick" on a modern tractor, dramatic lighting, 4:3
+- **fm-450-tech-9** – Detail photo of "Auto-guidance" on a modern tractor, dramatic lighting, 4:3
+- **fm-450-tech-10** – Detail photo of "Farm connect telematics" on a modern tractor, dramatic lighting, 4:3
+- **fm-650-hero** – Wide cinematic photo of a mid-size amber-and-charcoal tractor pulling a seed drill across a large green field, golden hour, tractor on the right third of the frame, empty sky or field on the left for text, realistic, 16:9
+- **fm-650-benefit-1** – Close-up photo for "Efficient driveline boosts productivity" on a modern amber-and-charcoal utility series tractor, realistic, natural light, 16:10
+- **fm-650-benefit-2** – Close-up photo for "Low fuel use, lower running costs" on a modern amber-and-charcoal utility series tractor, realistic, natural light, 16:10
+- **fm-650-benefit-3** – Close-up photo for "Comfortable cab for long days" on a modern amber-and-charcoal utility series tractor, realistic, natural light, 16:10
+- **fm-650-benefit-4** – Close-up photo for "Hydraulics that keep up" on a modern amber-and-charcoal utility series tractor, realistic, natural light, 16:10
+- **fm-650-benefit-5** – Close-up photo for "Built to last" on a modern amber-and-charcoal utility series tractor, realistic, natural light, 16:10
+- **fm-650-benefit-6** – Close-up photo for "Ready for precision farming" on a modern amber-and-charcoal utility series tractor, realistic, natural light, 16:10
+- **fm-650-studio** – Studio product photo of the FM 650 (130 hp) tractor, amber body with charcoal details, three-quarter front view, plain light-grey background, soft shadow, 4:3
+- **fm-655-studio** – Studio product photo of the FM 655 (155 hp) tractor, amber body with charcoal details, three-quarter front view, plain light-grey background, soft shadow, 4:3
+- **fm-660-studio** – Studio product photo of the FM 660 (180 hp) tractor, amber body with charcoal details, three-quarter front view, plain light-grey background, soft shadow, 4:3
+- **fm-650-tech-1** – Detail photo of "Six-cylinder engine" on a modern tractor, dramatic lighting, 4:3
+- **fm-650-tech-2** – Detail photo of "Engine power boost" on a modern tractor, dramatic lighting, 4:3
+- **fm-650-tech-3** – Detail photo of "Stepless CVT" on a modern tractor, dramatic lighting, 4:3
+- **fm-650-tech-4** – Detail photo of "Power shuttle" on a modern tractor, dramatic lighting, 4:3
+- **fm-650-tech-5** – Detail photo of "Load-sensing hydraulics" on a modern tractor, dramatic lighting, 4:3
+- **fm-650-tech-6** – Detail photo of "Electronic linkage control" on a modern tractor, dramatic lighting, 4:3
+- **fm-650-tech-7** – Detail photo of "Four-post cab" on a modern tractor, dramatic lighting, 4:3
+- **fm-650-tech-8** – Detail photo of "Multi-function joystick" on a modern tractor, dramatic lighting, 4:3
+- **fm-650-tech-9** – Detail photo of "Auto-guidance" on a modern tractor, dramatic lighting, 4:3
+- **fm-650-tech-10** – Detail photo of "Farm connect telematics" on a modern tractor, dramatic lighting, 4:3
+- **fm-850-hero** – Wide cinematic photo of a large high-horsepower amber-and-charcoal tractor with a wide cultivator working a vast field, aerial drone view, tractor on the right third of the frame, empty sky or field on the left for text, realistic, 16:9
+- **fm-850-benefit-1** – Close-up photo for "Efficient driveline boosts productivity" on a modern amber-and-charcoal high-horsepower series tractor, realistic, natural light, 16:10
+- **fm-850-benefit-2** – Close-up photo for "Low fuel use, lower running costs" on a modern amber-and-charcoal high-horsepower series tractor, realistic, natural light, 16:10
+- **fm-850-benefit-3** – Close-up photo for "Comfortable cab for long days" on a modern amber-and-charcoal high-horsepower series tractor, realistic, natural light, 16:10
+- **fm-850-benefit-4** – Close-up photo for "Hydraulics that keep up" on a modern amber-and-charcoal high-horsepower series tractor, realistic, natural light, 16:10
+- **fm-850-benefit-5** – Close-up photo for "Built to last" on a modern amber-and-charcoal high-horsepower series tractor, realistic, natural light, 16:10
+- **fm-850-benefit-6** – Close-up photo for "Ready for precision farming" on a modern amber-and-charcoal high-horsepower series tractor, realistic, natural light, 16:10
+- **fm-850-studio** – Studio product photo of the FM 850 (220 hp) tractor, amber body with charcoal details, three-quarter front view, plain light-grey background, soft shadow, 4:3
+- **fm-855-studio** – Studio product photo of the FM 855 (260 hp) tractor, amber body with charcoal details, three-quarter front view, plain light-grey background, soft shadow, 4:3
+- **fm-860-studio** – Studio product photo of the FM 860 (300 hp) tractor, amber body with charcoal details, three-quarter front view, plain light-grey background, soft shadow, 4:3
+- **fm-850-tech-1** – Detail photo of "Six-cylinder engine" on a modern tractor, dramatic lighting, 4:3
+- **fm-850-tech-2** – Detail photo of "Engine power boost" on a modern tractor, dramatic lighting, 4:3
+- **fm-850-tech-3** – Detail photo of "Stepless CVT" on a modern tractor, dramatic lighting, 4:3
+- **fm-850-tech-4** – Detail photo of "Power shuttle" on a modern tractor, dramatic lighting, 4:3
+- **fm-850-tech-5** – Detail photo of "Load-sensing hydraulics" on a modern tractor, dramatic lighting, 4:3
+- **fm-850-tech-6** – Detail photo of "Electronic linkage control" on a modern tractor, dramatic lighting, 4:3
+- **fm-850-tech-7** – Detail photo of "Four-post cab" on a modern tractor, dramatic lighting, 4:3
+- **fm-850-tech-8** – Detail photo of "Multi-function joystick" on a modern tractor, dramatic lighting, 4:3
+- **fm-850-tech-9** – Detail photo of "Auto-guidance" on a modern tractor, dramatic lighting, 4:3
+- **fm-850-tech-10** – Detail photo of "Farm connect telematics" on a modern tractor, dramatic lighting, 4:3

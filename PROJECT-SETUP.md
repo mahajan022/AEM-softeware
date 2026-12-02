@@ -56,3 +56,32 @@ PATH="/opt/homebrew/opt/node@24/bin:$PATH" npm run lint
 
 ## Tutorial
 https://www.aem.live/developer/tutorial
+
+## FieldMaster demo website (built 2026-12-02)
+A made-up tractor brand: 1 landing page + 3 tractor pages (FM 450, FM 650, FM 850).
+
+**See it locally**
+```bash
+cd "/Users/anurag/Downloads/AEM project"
+aem up --html-folder content --html-mount / --prefer-plain-html
+```
+Then open http://localhost:3000 and http://localhost:3000/tractors/fm-850
+
+**Where things are**
+| What | Where |
+|---|---|
+| Page content (local copies) | `content/` |
+| Files to upload into da.live | `content/da-upload/` (index, nav, footer, tractors/…) |
+| Script that writes all pages | `tools/demo-content/build.py` (run with `python3 tools/demo-content/build.py`) |
+| Image list + AI prompts | `IMAGE-PROMPTS.md` |
+
+**Components (blocks) built for this demo**
+hero (with breadcrumb) · section-nav (sticky menu, links built automatically) · columns (overview, stats) ·
+card-carousel · feature · tabbed-cards · compare · plans · cards (product, steps, contact) · accordion · quote ·
+newsletter · header · footer
+
+**How authors control the page in da.live**
+- Section Metadata table → `Style` (sand, dark, compact) and `Nav` (label in the sticky menu)
+- Italic line above a heading → small label ("eyebrow")
+- **Bold link** → yellow button, *italic link* → outline button, plain link on its own line → arrow link
+- `IMAGE: name` → grey placeholder box; replace the text with a real picture

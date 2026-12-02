@@ -1,41 +1,51 @@
 .quote blockquote {
-  margin: 0 auto;
-  padding: 0 24px;
   max-width: 900px;
+  margin: 0 auto;
+  padding: 0;
+  text-align: center;
 }
 
-@media (width >= 900px) {
-  .quote blockquote {
-    padding: 0 32px;
-  }
+.quote blockquote::before {
+  content: '“';
+  display: block;
+  height: 56px;
+  color: var(--accent);
+  font-size: 96px;
+  font-weight: 800;
+  line-height: 1;
 }
 
-.quote blockquote .quote-quotation {
-  font-size: 120%;
-}
-
-.quote blockquote .quote-quotation > :first-child {
-  text-indent: -0.5ch;
-}
-
-.quote blockquote .quote-quotation > :first-child::before,
-.quote blockquote .quote-quotation > :last-child::after {
-  line-height: 0;
-}
-
-.quote blockquote .quote-quotation > :first-child::before {
-  content: "“";
-}
-
-.quote blockquote .quote-quotation > :last-child::after {
-  content: "”";
+.quote blockquote .quote-quotation p {
+  margin: 0;
+  font-size: clamp(22px, 2.6vw, 32px);
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  line-height: 1.4;
 }
 
 .quote blockquote .quote-attribution {
-  text-align: right;
+  margin-top: 28px;
+  color: var(--muted);
+  font-size: 15px;
 }
 
-.quote blockquote .quote-attribution > :first-child::before {
-  content: "—";
-  padding-right: 0.5ch;
+.quote blockquote .quote-attribution p {
+  margin: 0;
+}
+
+.quote blockquote .quote-attribution strong {
+  display: block;
+  color: var(--text-color);
+}
+
+.quote blockquote .quote-attribution cite {
+  font-style: normal;
+}
+
+.section.dark .quote blockquote .quote-attribution {
+  color: var(--muted-on-dark);
+}
+
+.section.dark .quote blockquote .quote-attribution strong {
+  color: #fff;
 }

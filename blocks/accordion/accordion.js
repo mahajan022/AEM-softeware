@@ -20,4 +20,6 @@ export default function decorate(block) {
     details.append(summary, body);
     row.replaceWith(details);
   });
+  // variant "open": first item starts expanded
+  if (block.classList.contains('open')) block.querySelector('details')?.setAttribute('open', '');
 }
