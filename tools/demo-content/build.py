@@ -29,11 +29,34 @@ ALT = {
     'fm-650': 'FM 650 utility tractor', 'fm-655': 'FM 655 utility tractor', 'fm-660': 'FM 660 utility tractor',
     'fm-850': 'FM 850 high-horsepower tractor', 'fm-855': 'FM 855 high-horsepower tractor',
     'fm-860': 'FM 860 high-horsepower tractor',
+    'home-hero': 'Three FieldMaster tractors working a wheat field at sunset',
+    'home-why-fuel': 'Farmer checking tractor fuel use on a phone',
+    'home-why-cab': 'Modern tractor cab with joystick and touchscreen',
 }
+
+
+def alt_for(key):
+    if key in ALT:
+        return ALT[key]
+    hit = re.match(r'^(benefit|tech)-(\d+)$', key)
+    if hit:
+        items = BENEFITS if hit.group(1) == 'benefit' else [(t, d) for _, t, d in TECH]
+        return items[int(hit.group(2)) - 1][0]
+    return key
 
 
 def media_for(name):
     """Which real image (if any) fills an image spot. One photo per tractor covers card, hero and models."""
+    shared = [  # spots that reuse one shared photo across pages
+        (r'^fm-\d{3}-benefit-(\d+)$', lambda g: f'benefit-{g}'),
+        (r'^fm-\d{3}-tech-(\d+)$', lambda g: f'tech-{g}'),
+        (r'^home-tech-(\d+)$', lambda g: f'tech-{int(g) + 4}'),  # home shows tech 5–10
+    ]
+    for pattern, to_key in shared:
+        hit = re.match(pattern, name)
+        if hit:
+            key = to_key(hit.group(1))
+            return key if key in MEDIA else None
     m = re.match(r'^(fm-(\d)\d\d)-(card|hero|studio)$', name)
     if not m:
         return name if name in MEDIA else None
@@ -55,7 +78,7 @@ def img(name, prompt):
         PROMPTS.append((name, prompt))
     key = media_for(name)
     if key:
-        return f'<p><img src="@@MEDIA@@/{MEDIA[key]}" alt="{esc(ALT.get(key, key))}"></p>'
+        return f'<p><img src="@@MEDIA@@/{MEDIA[key]}" alt="{esc(alt_for(key))}"></p>'
     return f'<p>IMAGE: {name}</p>'
 
 
