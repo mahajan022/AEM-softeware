@@ -64,6 +64,8 @@ main > .section.hero-container > .hero-wrapper {
 
 .hero h1 {
   margin: 12px 0 20px;
+  overflow-wrap: break-word;
+  hyphens: auto;
   line-height: 1.04;
   letter-spacing: -0.025em;
 }
@@ -135,5 +137,149 @@ main > .section.hero-container > .hero-wrapper {
 
   .hero p {
     font-size: 18px;
+  }
+}
+
+/* ---------- Product hero (tractor pages): light split layout ---------- */
+.hero.product {
+  display: grid;
+  align-items: center;
+  height: auto;
+  min-height: 0;
+  padding: 32px 0 48px;
+  background:
+    radial-gradient(circle at 75% 45%, #fff 0, rgb(255 255 255 / 0%) 55%),
+    var(--sand);
+  color: var(--text-color);
+}
+
+.hero.product::after {
+  content: attr(data-model);
+  inset: auto 0 -0.12em auto;
+  background: none;
+  color: rgb(22 24 27 / 5%);
+  font-size: clamp(140px, 26vw, 360px);
+  font-weight: 800;
+  letter-spacing: -0.04em;
+  line-height: 1;
+  pointer-events: none;
+}
+
+.hero.product .hero-content {
+  padding-top: 0;
+  padding-bottom: 0;
+}
+
+.hero.product .hero-content > * {
+  max-width: 560px;
+}
+
+.hero.product h1 {
+  margin: 10px 0 12px;
+  font-size: clamp(56px, 8vw, 104px);
+  letter-spacing: -0.04em;
+  line-height: 0.95;
+}
+
+.hero.product p {
+  color: var(--muted);
+}
+
+.hero.product p.eyebrow {
+  color: var(--accent-text);
+}
+
+.hero.product .hero-crumbs ol {
+  color: var(--muted);
+}
+
+.hero.product .hero-crumbs a:hover {
+  color: var(--text-color);
+}
+
+.hero.product a.button.secondary {
+  border-color: var(--line);
+  background: #fff;
+  color: var(--text-color);
+}
+
+.hero.product a.button.secondary:hover {
+  border-color: var(--text-color);
+  background: #fff;
+}
+
+.hero.product .hero-specs {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 16px 24px;
+  margin: 28px 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.hero.product .hero-specs li {
+  border-left: 3px solid var(--accent);
+  padding-left: 14px;
+  color: var(--muted);
+  font-size: 13px;
+  line-height: 1.4;
+}
+
+.hero.product .hero-specs strong {
+  display: block;
+  color: var(--text-color);
+  font-size: 20px;
+  font-weight: 800;
+  letter-spacing: -0.01em;
+}
+
+.hero.product .hero-media {
+  position: relative;
+  z-index: 1;
+  inset: auto;
+  box-sizing: border-box;
+  width: 100%;
+  max-width: var(--max-width);
+  margin: 32px auto 0;
+  padding: 0 var(--gutter);
+}
+
+.hero.product .hero-media picture,
+.hero.product .hero-media img,
+.hero.product .hero-media .image-placeholder {
+  height: auto;
+  aspect-ratio: 4 / 3;
+  object-fit: contain;
+}
+
+.hero.product .hero-media .image-placeholder {
+  border-radius: 16px;
+  background:
+    repeating-linear-gradient(135deg, rgb(0 0 0 / 3%) 0 12px, transparent 12px 24px),
+    linear-gradient(135deg, #ebe8e1, #dcd8ce);
+  color: #6f6a5f;
+  align-content: center;
+  justify-items: center;
+}
+
+@media (width >= 900px) {
+  .hero.product {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    min-height: 560px;
+    padding: 48px max(var(--gutter), calc((100% - var(--max-width)) / 2 + var(--gutter)));
+    column-gap: 48px;
+  }
+
+  .hero.product .hero-content,
+  .hero.product .hero-media {
+    max-width: none;
+    margin: 0;
+    padding: 0;
+  }
+
+  .hero.product .hero-specs {
+    gap: 20px 40px;
+    justify-content: start;
+    grid-template-columns: repeat(2, max-content);
   }
 }

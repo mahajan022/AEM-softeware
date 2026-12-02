@@ -140,6 +140,17 @@ export default async function decorate(block) {
     });
   }
 
+  // highlight where the visitor is: the current page link, and its dropdown parent
+  if (navSections) {
+    const here = window.location.pathname.replace(/\/$/, '') || '/';
+    navSections.querySelectorAll('a[href]').forEach((a) => {
+      const { pathname, hash } = new URL(a.href, window.location);
+      if (hash || (pathname.replace(/\/$/, '') || '/') !== here) return;
+      a.setAttribute('aria-current', 'page');
+      a.closest('.nav-drop')?.classList.add('nav-current');
+    });
+  }
+
   // hamburger for mobile
   const hamburger = document.createElement('div');
   hamburger.classList.add('nav-hamburger');

@@ -2,6 +2,8 @@
  * Hero banner: full-width background image with text on top.
  * Content (one cell): image, optional breadcrumb line (links separated by "/"),
  * optional italic eyebrow, heading, text, buttons.
+ * Variant "product" (tractor pages): light split layout – text left, product picture right,
+ * a bulleted list becomes key-spec figures ("**220–300 hp** Power").
  * @param {Element} block The hero block element
  */
 export default function decorate(block) {
@@ -51,6 +53,15 @@ export default function decorate(block) {
       content.append(el);
     }
   });
+
+  if (block.classList.contains('product')) {
+    const list = content.querySelector(':scope > ul');
+    if (list) list.className = 'hero-specs';
+    const title = content.querySelector('h1, h2');
+    if (title) block.dataset.model = title.textContent.replace(/[^0-9]/g, '') || title.textContent.trim();
+    block.replaceChildren(content, mediaWrap);
+    return;
+  }
 
   block.replaceChildren(mediaWrap, content);
 }

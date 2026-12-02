@@ -307,3 +307,31 @@ header nav .nav-tools a.button:any-link {
     text-decoration: none;
   }
 }
+
+/* current page */
+header nav .nav-sections a[aria-current="page"] {
+  color: var(--accent);
+  font-weight: 600;
+}
+
+@media (width >= 900px) {
+  header nav .nav-sections .default-content-wrapper > ul > li.nav-current > button {
+    position: relative;
+    color: #fff;
+  }
+
+  header nav .nav-sections .default-content-wrapper > ul > li.nav-current > button::before {
+    content: '';
+    position: absolute;
+    right: 14px;
+    bottom: 2px;
+    left: 14px;
+    height: 2px;
+    background: var(--accent);
+  }
+
+  header nav .nav-sections .default-content-wrapper > ul > li > ul a[aria-current="page"] {
+    color: var(--accent-text);
+    background: var(--accent-soft);
+  }
+}

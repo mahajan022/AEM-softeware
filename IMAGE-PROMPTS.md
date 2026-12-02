@@ -15,7 +15,7 @@ Tip: keep the brand look consistent – amber body, charcoal details, no real br
 - **home-tech-4** – Detail photo of "Multi-function joystick" on a modern tractor, dramatic lighting, 4:3
 - **home-tech-5** – Detail photo of "Auto-guidance" on a modern tractor, dramatic lighting, 4:3
 - **home-tech-6** – Detail photo of "Farm connect telematics" on a modern tractor, dramatic lighting, 4:3
-- **fm-450-hero** – Wide cinematic photo of a compact amber-and-charcoal tractor with a front loader moving hay bales in a farmyard at sunrise, tractor on the right third of the frame, empty sky or field on the left for text, realistic, 16:9
+- **fm-450-hero** – Studio product photo of the FM 450 compact series tractor, amber body with charcoal details, three-quarter front view facing left, isolated on a plain very light warm-grey background, soft floor shadow, no text, 4:3
 - **fm-450-benefit-1** – Close-up photo for "Efficient driveline boosts productivity" on a modern amber-and-charcoal compact series tractor, realistic, natural light, 16:10
 - **fm-450-benefit-2** – Close-up photo for "Low fuel use, lower running costs" on a modern amber-and-charcoal compact series tractor, realistic, natural light, 16:10
 - **fm-450-benefit-3** – Close-up photo for "Comfortable cab for long days" on a modern amber-and-charcoal compact series tractor, realistic, natural light, 16:10
@@ -35,7 +35,7 @@ Tip: keep the brand look consistent – amber body, charcoal details, no real br
 - **fm-450-tech-8** – Detail photo of "Multi-function joystick" on a modern tractor, dramatic lighting, 4:3
 - **fm-450-tech-9** – Detail photo of "Auto-guidance" on a modern tractor, dramatic lighting, 4:3
 - **fm-450-tech-10** – Detail photo of "Farm connect telematics" on a modern tractor, dramatic lighting, 4:3
-- **fm-650-hero** – Wide cinematic photo of a mid-size amber-and-charcoal tractor pulling a seed drill across a large green field, golden hour, tractor on the right third of the frame, empty sky or field on the left for text, realistic, 16:9
+- **fm-650-hero** – Studio product photo of the FM 650 utility series tractor, amber body with charcoal details, three-quarter front view facing left, isolated on a plain very light warm-grey background, soft floor shadow, no text, 4:3
 - **fm-650-benefit-1** – Close-up photo for "Efficient driveline boosts productivity" on a modern amber-and-charcoal utility series tractor, realistic, natural light, 16:10
 - **fm-650-benefit-2** – Close-up photo for "Low fuel use, lower running costs" on a modern amber-and-charcoal utility series tractor, realistic, natural light, 16:10
 - **fm-650-benefit-3** – Close-up photo for "Comfortable cab for long days" on a modern amber-and-charcoal utility series tractor, realistic, natural light, 16:10
@@ -55,7 +55,7 @@ Tip: keep the brand look consistent – amber body, charcoal details, no real br
 - **fm-650-tech-8** – Detail photo of "Multi-function joystick" on a modern tractor, dramatic lighting, 4:3
 - **fm-650-tech-9** – Detail photo of "Auto-guidance" on a modern tractor, dramatic lighting, 4:3
 - **fm-650-tech-10** – Detail photo of "Farm connect telematics" on a modern tractor, dramatic lighting, 4:3
-- **fm-850-hero** – Wide cinematic photo of a large high-horsepower amber-and-charcoal tractor with a wide cultivator working a vast field, aerial drone view, tractor on the right third of the frame, empty sky or field on the left for text, realistic, 16:9
+- **fm-850-hero** – Studio product photo of the FM 850 high-horsepower series tractor, amber body with charcoal details, three-quarter front view facing left, isolated on a plain very light warm-grey background, soft floor shadow, no text, 4:3
 - **fm-850-benefit-1** – Close-up photo for "Efficient driveline boosts productivity" on a modern amber-and-charcoal high-horsepower series tractor, realistic, natural light, 16:10
 - **fm-850-benefit-2** – Close-up photo for "Low fuel use, lower running costs" on a modern amber-and-charcoal high-horsepower series tractor, realistic, natural light, 16:10
 - **fm-850-benefit-3** – Close-up photo for "Comfortable cab for long days" on a modern amber-and-charcoal high-horsepower series tractor, realistic, natural light, 16:10

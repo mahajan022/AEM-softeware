@@ -270,15 +270,27 @@ def tractor_page(t):
     n, slug = t['name'], t['slug']
     sections = []
 
-    # 1. hero
-    sections.append(section(block('hero', [[
-        img(f'{slug}-hero', f"Wide cinematic photo of {t['scene']}, tractor on the right third of the frame, "
-            'empty sky or field on the left for text, realistic, 16:9')
-        + p(f'<a href="/">Home</a> / <a href="/#range">Tractors</a> / {esc(n)}')
+    # 1. product hero: light split banner – name, tagline, key specs, product picture
+    spec = {row[0]: row for row in t['specs']}
+    def span(label):
+        row = spec[label]
+        return row[1] if row[1] == row[-1] else f'{row[1].split()[0]}–{row[-1]}'
+    key_specs = [
+        f"<strong>{esc(t['hp'])}</strong> Power",
+        f"<strong>{esc(span('Max torque'))}</strong> Max torque",
+        f"<strong>{esc(span('Rear lift capacity'))}</strong> Rear lift",
+        f"<strong>{esc(spec['Transmission'][-1])}</strong> Transmission",
+    ]
+    sections.append(section(block('hero product', [[
+        p(f'<a href="/">Home</a> / <a href="/#range">Tractors</a> / {esc(n)}')
         + eyebrow(t['series'])
-        + f'<h1>{esc(t["tagline"])}</h1>'
-        + p(esc(t['short']))
+        + f'<h1>{esc(n)}</h1>'
+        + p(esc(t['tagline']) + '.')
+        + ul(key_specs)
         + primary('Get a quote', '#next-steps') + secondary('Download brochure', '#')
+        + img(f'{slug}-hero', f"Studio product photo of the {n} {t['series'].lower()} tractor, amber body with "
+              'charcoal details, three-quarter front view facing left, isolated on a plain very light warm-grey '
+              'background, soft floor shadow, no text, 4:3')
     ]])))
 
     # 2. sticky in-page menu (links are built from the "Nav" labels below)
