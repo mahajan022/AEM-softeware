@@ -240,6 +240,7 @@ function decorateLinkGroups(main) {
   main.querySelectorAll('p > a[href]:only-child').forEach((a) => {
     const p = a.parentElement;
     if (a.classList.contains('button') || a.querySelector('.icon, img')) return;
+    if (p.parentElement && p.parentElement.tagName === 'LI') return; // list items, e.g. menus
     if (p.textContent.trim() !== a.textContent.trim()) return;
     try {
       if (new URL(a.href).href === new URL(a.textContent.trim(), window.location).href) return;

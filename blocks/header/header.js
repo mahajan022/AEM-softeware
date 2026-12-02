@@ -117,6 +117,8 @@ export default async function decorate(block) {
 
   const navSections = nav.querySelector('.nav-sections');
   if (navSections) {
+    // da.live wraps items that hold a sub-list in a <p>; unwrap so every item has the same shape
+    navSections.querySelectorAll('li > p').forEach((p) => p.replaceWith(...p.childNodes));
     navSections.querySelectorAll(':scope .default-content-wrapper > ul > li').forEach((navSection) => {
       const subList = navSection.querySelector(':scope > ul');
       if (!subList) return;
