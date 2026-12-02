@@ -218,10 +218,10 @@ header nav .nav-tools a.button:any-link {
   font-size: 13px;
 }
 
-@media (width < 900px) {
-  header nav[aria-expanded="false"] .nav-tools a.button {
-    display: none;
-  }
+/* the button group adds top margin inside page content; not in the header bar */
+header nav .nav-tools .button-group,
+header nav .nav-tools p.button-wrapper {
+  margin: 0;
 }
 
 @media (width >= 900px) {

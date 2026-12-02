@@ -493,9 +493,9 @@ def nav_page():
             '<a href="/#technology">Technology</a>',
             '<a href="/tractors/fm-850#service">Service</a>',
             '<a href="/#range">Compare</a>',
-            '<a href="/#contact">Contact</a>',
         ])),
-        section(primary('Find a dealer', '/#contact')),
+        # Contact is the one highlighted (yellow) button on the right
+        section(primary('Contact', '/#contact')),
     ]
     write_page('nav', sections, 'Navigation', 'Site navigation')
 

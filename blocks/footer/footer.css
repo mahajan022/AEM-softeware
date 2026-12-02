@@ -41,6 +41,7 @@ footer .footer .section > .columns-wrapper {
 footer .footer .columns > div {
   display: grid;
   grid-template-columns: 1fr 1fr;
+  align-items: start;
   gap: 36px;
 }
 
