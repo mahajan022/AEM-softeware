@@ -86,7 +86,7 @@ main > .section.hero-container > .hero-wrapper {
 
 .hero a.button.secondary {
   border-color: rgb(255 255 255 / 40%);
-  background: transparent;
+  background: yellow;
   color: #fff;
 }
 
